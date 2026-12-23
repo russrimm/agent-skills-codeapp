@@ -24,7 +24,7 @@ The checked-in dataset has 1,876 skills from 8 public catalogs (see [The data](#
 
 ## Quick start
 
-You need Node.js 20.19 or later (the current LTS release is recommended).
+You need [Node.js](https://nodejs.org/) 20.19 or later (the current LTS release is recommended).
 
 ```powershell
 npm install
@@ -57,7 +57,7 @@ relative, as the hosting model requires). The catalog is bundled static JSON, so
 - A Power Apps Premium license (or one of the other options listed in the
   [code apps requirements](https://learn.microsoft.com/power-apps/developer/code-apps/overview#license-end-users-with-power-apps-premium))
   for everyone who runs the app.
-- Node.js LTS and Git. The Power Apps CLI is a pinned dev dependency (`@microsoft/power-apps-cli`), so `npm install`
+- [Node.js](https://nodejs.org/) LTS and Git. The Power Apps CLI is a pinned dev dependency (`@microsoft/power-apps-cli`), so `npm install`
   provides it and you run it as `npx pa ...`. A global install also works:
   `npm install --global @microsoft/power-apps-cli`.
 
