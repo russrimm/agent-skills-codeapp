@@ -125,6 +125,19 @@ describe('buildListings', () => {
       { path: 'template/SKILL.md', slug: 'template-skill', reason: 'template-placeholder' },
     ])
   })
+
+  it('leaves out descriptions written mostly in another script, but keeps English ones that mention a few foreign words', () => {
+    const { listings, dropped, rejected } = buildListings(
+      [
+        file('lark-doc/SKILL.md', 'name: lark-doc\ndescription: 飞书云文档内容操作：读取、创建、编辑文档，插入或下载图片附件'),
+        file('monetize/SKILL.md', 'name: monetize\ndescription: Use when someone asks how to earn more from their own experience, including 副业 and 变现 questions, or pastes a résumé.'),
+      ],
+      context,
+    )
+    expect(listings.map((listing) => listing.slug)).toEqual(['monetize'])
+    expect(dropped.get('not-english')).toBe(1)
+    expect(rejected).toEqual([{ path: 'lark-doc/SKILL.md', slug: 'lark-doc', reason: 'not-english' }])
+  })
 })
 
 describe('repository helpers', () => {

@@ -87,6 +87,7 @@ export function AboutDialog({ data }: AboutDialogProps) {
             </li>
             <li>The verified badge marks skills that a vendor publishes from its own repository. Community collections are not badged, even when a vendor hosts them.</li>
             <li>Categories are assigned from keywords in each skill, so treat them as a guide.</li>
+            <li>The catalog is in English, so skills whose descriptions are written in another language are left out.</li>
             <li>Workflow diagrams are derived from a skill&rsquo;s own instructions. Skills without a clear step-by-step flow have none.</li>
             <li>Names and descriptions belong to their authors. Use View source to read each skill&rsquo;s license.</li>
           </ul>

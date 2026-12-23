@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T01:44:42.589Z",
+  "generatedAt": "2026-12-23T02:28:49.744Z",
   "sources": [
     {
       "id": "anthropic",
@@ -62,14 +62,14 @@
       "name": "skills.sh",
       "url": "https://skills.sh/",
       "description": "The all-time leaderboard on skills.sh, the open directory of agent skills. Lists the 600 most installed skills; each one links to its source repository.",
-      "listings": 506
+      "listings": 479
     }
   ],
   "stats": {
-    "skills": 2119,
-    "listings": 2443,
+    "skills": 2092,
+    "listings": 2416,
     "duplicatesMerged": 324,
-    "creators": 78,
+    "creators": 74,
     "catalogs": 9
   },
   "installsSnapshot": {
@@ -12660,24 +12660,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "alchaincyf/huashu-design/huashu-design",
-      "slug": "huashu-design",
-      "name": "Huashu Design",
-      "description": "花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、App原型、微信小程序、App Store宣传图/商店截图、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不适用。",
-      "category": "design-ui-ux",
-      "publisher": "alchaincyf",
-      "publisherId": "alchaincyf",
-      "official": false,
-      "repo": "alchaincyf/huashu-design",
-      "repoSkillCount": 1,
-      "sourceUrl": "https://github.com/alchaincyf/huashu-design/tree/master",
-      "installCommand": "npx skills add alchaincyf/huashu-design --skill huashu-design",
-      "installs": 57759,
-      "catalogs": [
-        "skills-sh"
-      ]
     },
     {
       "id": "alirezarezvani/claude-skills/a11y-audit",
@@ -68846,150 +68828,6 @@
       ]
     },
     {
-      "id": "larksuite/cli/lark-approval",
-      "slug": "lark-approval",
-      "name": "Lark Approval",
-      "description": "飞书审批：查询和处理审批待办/已办/实例，搜索可发起审批定义、查看定义详情并发起原生审批实例。当用户要处理审批任务、查看审批实例、搜索或发起审批时使用。审批待办不是飞书任务；非审批类待办走 lark-task。不负责创建审批定义；三方审批定义不走原生提单。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-approval",
-      "installCommand": "npx skills add larksuite/cli --skill lark-approval",
-      "installs": 487799,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-apps",
-      "slug": "lark-apps",
-      "name": "Lark Apps",
-      "description": "妙搭（Spark/Miaoda）应用开发与托管：应用创建、本地全栈开发、云端生成迭代、创意设计（UI mockup / 可交互原型 / 线框图 / 落地页 / 仪表盘 / 幻灯片 deck / 视觉探索）、AI相关能力和飞书平台能力或者其他外部能力集成、日志/Trace/监控指标/PV/UV 查询、环境变量管理、应用协作者与协作权限设置、应用角色与成员管理、自动化触发器（定时/记录变更/Webhook/飞书审批）。当用户要开发/新建一个系统·工具·平台·应用，或要本地开发 / 云端开发 / 修改 / 部署 / 发布 / 上线 / 拿可分享链接，或用 HTML 做页面·网站·部署到妙搭，或要设计 / design / mockup / prototype / wireframe / 做 PPT / deck / 视觉探索，或提到妙搭/Spark/Miaoda 应用（链接形如 /app/app_xxx 或 /page/<token>，运行时域名形如 *.feishuapp.com）、应用数据库、应用文件存储、开放 API…",
-      "category": "coding-workflow",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-apps",
-      "installCommand": "npx skills add larksuite/cli --skill lark-apps",
-      "installs": 363480,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-attendance",
-      "slug": "lark-attendance",
-      "name": "Lark Attendance",
-      "description": "飞书考勤打卡：查询自己的考勤打卡记录",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-attendance",
-      "installCommand": "npx skills add larksuite/cli --skill lark-attendance",
-      "installs": 465324,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-base",
-      "slug": "lark-base",
-      "name": "Lark Base",
-      "description": "飞书多维表格（Base）操作：建表、字段、记录、视图、统计、公式/lookup、表单、仪表盘、应用模式（BaseApp/AppMode 页面与组件）、Workspace 目录、workflow、角色权限、模板中心（多维表格模板分类/列表/搜索）；遇到 Base/多维表格/bitable、BaseApp/AppMode、/base/ 或 /app/ 链接时使用。BaseApp 不走 lark-apps；文件导入/导出转 lark-drive，认证/授权转 lark-shared。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-base",
-      "installCommand": "npx skills add larksuite/cli --skill lark-base",
-      "installs": 524195,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-calendar",
-      "slug": "lark-calendar",
-      "name": "Lark Calendar",
-      "description": "飞书日历：管理日历日程和会议室。查看/搜索日程、创建/更新日程、管理参会人、查询忙闲和推荐时段、预定会议室。当用户需要查看日程安排、创建/修改会议、查询/预定会议室时使用。不负责：查询过去的视频会议记录（走 lark-meeting）、待办任务（走 lark-task）。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-calendar",
-      "installCommand": "npx skills add larksuite/cli --skill lark-calendar",
-      "installs": 516652,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-contact",
-      "slug": "lark-contact",
-      "name": "Lark Contact",
-      "description": "飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent)。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息时使用。不负责部门树遍历、按部门列员工、组织架构图,这类需求走原生 OpenAPI。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-contact",
-      "installCommand": "npx skills add larksuite/cli --skill lark-contact",
-      "installs": 514097,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-doc",
-      "slug": "lark-doc",
-      "name": "Lark Doc",
-      "description": "飞书云文档（Docx / Wiki）内容操作：读取、创建、编辑文档，插入或下载图片附件，以及操作思维笔记。用户提供文档 URL/token（包括 doubao.com 的 /docx/、/wiki/）时使用；按 URL 路径/token 而非域名路由；/page/<token> 是妙搭应用，非飞书云文档。文档内嵌资源按读取参考中的统一规则分流。独立评论操作走 lark-drive；随正文读取评论使用 docs +fetch。表格或 Base 内部数据操作不在本 skill。",
-      "category": "documents-office",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-doc",
-      "installCommand": "npx skills add larksuite/cli --skill lark-doc",
-      "installs": 527498,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-drive",
-      "slug": "lark-drive",
-      "name": "Lark Drive",
-      "description": "飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入。用户需要整理云盘目录、处理云空间资源 URL/token、判断链接类型/真实 token/标题，或导入 Word/Markdown/Excel/CSV/PPTX/.base 为 docx/sheet/bitable/slides 时使用；doubao.com 云空间 URL/token 也按资源路径和 token 路由，不回退 WebFetch。不负责：文档内容编辑（走 lark-doc）、表格/Base 表内数据操作（走 lark-sheets/lark-base）、知识空间节点/成员管理（走 lark-wiki）、原生 Markdown 文件读写/patch/diff（走 lark-markdown）。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-drive",
-      "installCommand": "npx skills add larksuite/cli --skill lark-drive",
-      "installs": 521164,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
       "id": "larksuite/cli/lark-event",
       "slug": "lark-event",
       "name": "Lark Event",
@@ -68999,251 +68837,13 @@
       "publisherId": "larksuite",
       "official": true,
       "repo": "larksuite/cli",
-      "repoSkillCount": 27,
+      "repoSkillCount": 3,
       "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-event",
       "installCommand": "npx skills add larksuite/cli --skill lark-event",
       "installs": 514325,
       "catalogs": [
         "skills-sh"
       ]
-    },
-    {
-      "id": "larksuite/cli/lark-im",
-      "slug": "lark-im",
-      "name": "Lark Im",
-      "description": "飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送和处理交互卡片（Interactive Card）、监听卡片按钮回调（card.action.trigger）。当用户需要发消息、查看或搜索聊天记录、下载聊天中的文件、查看群成员、搜索群、创建群聊或话题群、管理标记数据、管理 Feed 置顶（添加/移除/查询置顶会话）、管理标签数据、处理卡片回调时使用。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-im",
-      "installCommand": "npx skills add larksuite/cli --skill lark-im",
-      "installs": 520926,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-mail",
-      "slug": "lark-mail",
-      "name": "Lark Mail",
-      "description": "飞书邮箱：Use when user mentions 起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、监听新邮件、邮件收信规则等；use for mail/email intent only. Do not use for docs/sheets/calendar/auth setup/pure contact lookup/IM chat tasks.",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-mail",
-      "installCommand": "npx skills add larksuite/cli --skill lark-mail",
-      "installs": 514969,
-      "catalogs": [
-        "skills-sh"
-      ],
-      "workflow": {
-        "nodes": [
-          {
-            "id": "n1",
-            "kind": "start",
-            "label": "User mentions 起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮…"
-          },
-          {
-            "id": "n2",
-            "kind": "step",
-            "label": "用 -h 确定要调用的 API（必须，不可跳过）"
-          },
-          {
-            "id": "n3",
-            "kind": "step",
-            "label": "查 schema，获取参数定义"
-          },
-          {
-            "id": "n4",
-            "kind": "step",
-            "label": "构造命令"
-          },
-          {
-            "id": "n5",
-            "kind": "end",
-            "label": "Task complete"
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2"
-          },
-          {
-            "from": "n2",
-            "to": "n3"
-          },
-          {
-            "from": "n3",
-            "to": "n4"
-          },
-          {
-            "from": "n4",
-            "to": "n5"
-          }
-        ]
-      }
-    },
-    {
-      "id": "larksuite/cli/lark-markdown",
-      "slug": "lark-markdown",
-      "name": "Lark Markdown",
-      "description": "飞书 Markdown：查看、创建、上传、编辑和比较飞书中的原生 Markdown 文件。当用户要操作飞书 Markdown 文件，或比较其远端版本及本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill。不负责将 Markdown 导入为飞书在线文档，也不负责文件搜索、权限、评论、移动、删除等云空间管理操作。",
-      "category": "documents-office",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-markdown",
-      "installCommand": "npx skills add larksuite/cli --skill lark-markdown",
-      "installs": 433257,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-meeting",
-      "slug": "lark-meeting",
-      "name": "Lark Meeting",
-      "description": "飞书视频会议：查询会议记录与会议产物(纪要/逐字稿/妙记)、妙记搜索/上传/下载/编辑、机器人参与会议；查询进行中的会议、实时会议内容(发言/聊天/共享文档)问答(会上/会里)、发送会中聊天/表情；基于 meeting_id、meeting_no、event_id、note_id、minute_token、vc-node-id 或妙记 URL 查询相关信息。预约会议、忙闲和会议室管理走 lark-calendar。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-meeting",
-      "installCommand": "npx skills add larksuite/cli --skill lark-meeting",
-      "installs": 101197,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-note",
-      "slug": "lark-note",
-      "name": "Lark Note",
-      "description": "仅当用户或上游配置显式指定 lark-note 时使用，相关请求统一交由 lark-meeting 技能处理。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-note",
-      "installCommand": "npx skills add larksuite/cli --skill lark-note",
-      "installs": 289567,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-okr",
-      "slug": "lark-okr",
-      "name": "Lark Okr",
-      "description": "飞书 OKR：管理目标与关键结果。查看和编辑 OKR 周期、目标、关键结果、对齐关系、量化指标和进展记录。当用户需要查看或创建 OKR、管理目标和关键结果、查看对齐关系时使用。不负责：待办任务管理（lark-task）、日程/会议安排（lark-calendar）、绩效评估",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-okr",
-      "installCommand": "npx skills add larksuite/cli --skill lark-okr",
-      "installs": 451525,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-openapi-explorer",
-      "slug": "lark-openapi-explorer",
-      "name": "Lark Openapi Explorer",
-      "description": "飞书/Lark 原生 OpenAPI 探索：从官方文档库中挖掘未经 CLI 封装的原生 OpenAPI 接口。当用户的需求无法被现有 lark-* skill 或 lark-cli 已注册命令满足，需要查找并调用原生飞书 OpenAPI 时使用。",
-      "category": "sdks-apis",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-openapi-explorer",
-      "installCommand": "npx skills add larksuite/cli --skill lark-openapi-explorer",
-      "installs": 512215,
-      "catalogs": [
-        "skills-sh"
-      ],
-      "workflow": {
-        "nodes": [
-          {
-            "id": "n1",
-            "kind": "start",
-            "label": "Request matches this skill"
-          },
-          {
-            "id": "n2",
-            "kind": "step",
-            "label": "：确认现有能力不足"
-          },
-          {
-            "id": "n3",
-            "kind": "step",
-            "label": "：从顶层索引定位模块"
-          },
-          {
-            "id": "n4",
-            "kind": "step",
-            "label": "：从模块文档定位具体 API"
-          },
-          {
-            "id": "n5",
-            "kind": "step",
-            "label": "：获取 API 完整规范"
-          },
-          {
-            "id": "n6",
-            "kind": "step",
-            "label": "：通过 CLI 调用 API"
-          },
-          {
-            "id": "n7",
-            "kind": "end",
-            "label": "Task complete"
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2"
-          },
-          {
-            "from": "n2",
-            "to": "n3"
-          },
-          {
-            "from": "n3",
-            "to": "n4"
-          },
-          {
-            "from": "n4",
-            "to": "n5"
-          },
-          {
-            "from": "n5",
-            "to": "n6"
-          },
-          {
-            "from": "n6",
-            "to": "n7"
-          }
-        ]
-      }
     },
     {
       "id": "larksuite/cli/lark-shared",
@@ -69255,269 +68855,13 @@
       "publisherId": "larksuite",
       "official": true,
       "repo": "larksuite/cli",
-      "repoSkillCount": 27,
+      "repoSkillCount": 3,
       "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-shared",
       "installCommand": "npx skills add larksuite/cli --skill lark-shared",
       "installs": 523891,
       "catalogs": [
         "skills-sh"
       ]
-    },
-    {
-      "id": "larksuite/cli/lark-sheets",
-      "slug": "lark-sheets",
-      "name": "Lark Sheets",
-      "description": "飞书电子表格：创建和操作电子表格。支持工作表与行列结构（增删/合并/尺寸/隐藏/冻结/分组）、单元格读写（值/公式/样式/批注/单元格图片）、区域复制移动排序填充、查找替换、批量更新，图表、透视表、条件格式、筛选器与筛选视图、下拉列表、迷你图、浮动图片等对象的创建与维护，以及公式校验、历史版本回滚、本地 Excel/CSV 与飞书表格的导入导出。当用户需要创建或编辑表格、统计汇总与可视化、表格美化、公式计算（含 Excel 公式迁移）、金融/财务建模（DCF、三张表、预算、Sensitivity 等）时使用。多维表格（Base/bitable）请改用 lark-base；若用户是想按名称或关键词搜索云空间（云盘/云存储）里的表格文件，请改用 lark-drive 的 drive +search 先定位资源。当用户给出 doubao.com 的 /sheets/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由依据是 URL 路径模式和 token，而不是域名。",
-      "category": "documents-office",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-sheets",
-      "installCommand": "npx skills add larksuite/cli --skill lark-sheets",
-      "installs": 520213,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-skill-maker",
-      "slug": "lark-skill-maker",
-      "name": "Lark Skill Maker",
-      "description": "创建 lark-cli 的自定义 Skill。当用户需要把飞书 API 操作封装成可复用的 Skill（包装原子 API 或编排多步流程）时使用。",
-      "category": "ai-agent-engineering",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-skill-maker",
-      "installCommand": "npx skills add larksuite/cli --skill lark-skill-maker",
-      "installs": 511805,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-slides",
-      "slug": "lark-slides",
-      "name": "Lark Slides",
-      "description": "飞书幻灯片：创建和编辑幻灯片。创建演示文稿、读取幻灯片内容、管理幻灯片页面（创建、删除、读取、局部替换）。当用户需要创建或编辑幻灯片、读取或修改单个页面时使用。当用户给出 doubao.com 的 /slides/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由依据是 URL 路径模式和 token，而不是域名。不负责：云文档内容编辑（走 lark-doc）、云文档里的独立画板对象（走 lark-whiteboard）、上传或下载普通文件（走 lark-drive）。",
-      "category": "documents-office",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-slides",
-      "installCommand": "npx skills add larksuite/cli --skill lark-slides",
-      "installs": 468478,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-task",
-      "slug": "lark-task",
-      "name": "Lark Task",
-      "description": "飞书任务：管理任务、清单和任务智能体。创建待办任务、查看和更新任务状态、拆分子任务、组织任务清单、分配协作成员、上传任务附件、注册或注销任务智能体、更新任务智能体的主页数据、写入智能体任务记录。当用户需要创建待办事项、查看任务列表、跟踪任务进度、管理项目清单或给他人分配任务、为任务上传附件文件、注册注销任务智能体、更新智能体主页数据、写入任务记录时使用。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-task",
-      "installCommand": "npx skills add larksuite/cli --skill lark-task",
-      "installs": 517695,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-whiteboard",
-      "slug": "lark-whiteboard",
-      "name": "Lark Whiteboard",
-      "description": "飞书画板：查询和编辑飞书云文档中的画板。支持导出画板为预览图片、导出原始节点结构、使用多种格式更新画板内容。 当用户需要查看画板内容、导出画板图片、编辑画板时使用此 skill。不负责：飞书云文档内容编辑（lark-doc）、文档内嵌电子表格/Base（lark-sheets / lark-base）。",
-      "category": "documents-office",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-whiteboard",
-      "installCommand": "npx skills add larksuite/cli --skill lark-whiteboard",
-      "installs": 517840,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-wiki",
-      "slug": "lark-wiki",
-      "name": "Lark Wiki",
-      "description": "飞书知识库：管理知识空间、空间成员和文档节点。创建和查询知识空间、查看和管理空间成员、管理节点层级结构、在知识库中组织文档和快捷方式。当用户需要在知识库中查找或创建文档、浏览知识空间结构、查看或管理空间成员、移动或复制节点时使用。当用户给出 doubao.com 的 /wiki/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由依据是 URL 路径模式和 token，而不是域名。不负责：上传文件到知识库节点下（走 lark-drive）、编辑文档/表格/Base 内容（走 lark-doc / lark-sheets / lark-base）。",
-      "category": "documents-office",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-wiki",
-      "installCommand": "npx skills add larksuite/cli --skill lark-wiki",
-      "installs": 519899,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "larksuite/cli/lark-workflow-meeting-summary",
-      "slug": "lark-workflow-meeting-summary",
-      "name": "Lark Workflow Meeting Summary",
-      "description": "会议纪要整理工作流：汇总指定时间范围内的会议纪要并生成结构化报告。当用户需要整理会议纪要、生成会议周报、回顾一段时间内的会议内容时使用。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-workflow-meeting-summary",
-      "installCommand": "npx skills add larksuite/cli --skill lark-workflow-meeting-summary",
-      "installs": 513191,
-      "catalogs": [
-        "skills-sh"
-      ],
-      "workflow": {
-        "nodes": [
-          {
-            "id": "n1",
-            "kind": "start",
-            "label": "Request matches this skill"
-          },
-          {
-            "id": "n2",
-            "kind": "step",
-            "label": "确定时间范围"
-          },
-          {
-            "id": "n3",
-            "kind": "step",
-            "label": "查询会议记录"
-          },
-          {
-            "id": "n4",
-            "kind": "step",
-            "label": "获取纪要元数据"
-          },
-          {
-            "id": "n5",
-            "kind": "step",
-            "label": "整理纪要报告"
-          },
-          {
-            "id": "n6",
-            "kind": "step",
-            "label": "生成文档（可选，用户要求时）"
-          },
-          {
-            "id": "n7",
-            "kind": "end",
-            "label": "Task complete"
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2"
-          },
-          {
-            "from": "n2",
-            "to": "n3"
-          },
-          {
-            "from": "n3",
-            "to": "n4"
-          },
-          {
-            "from": "n4",
-            "to": "n5"
-          },
-          {
-            "from": "n5",
-            "to": "n6"
-          },
-          {
-            "from": "n6",
-            "to": "n7"
-          }
-        ]
-      }
-    },
-    {
-      "id": "larksuite/cli/lark-workflow-standup-report",
-      "slug": "lark-workflow-standup-report",
-      "name": "Lark Workflow Standup Report",
-      "description": "日程待办摘要：编排 calendar +agenda 和 task +get-my-tasks，生成指定日期的日程与未完成任务摘要。适用于了解今天/明天/本周的安排。",
-      "category": "productivity-workplace",
-      "publisher": "Lark",
-      "publisherId": "larksuite",
-      "official": true,
-      "repo": "larksuite/cli",
-      "repoSkillCount": 27,
-      "sourceUrl": "https://github.com/larksuite/cli/tree/main/skills/lark-workflow-standup-report",
-      "installCommand": "npx skills add larksuite/cli --skill lark-workflow-standup-report",
-      "installs": 512340,
-      "catalogs": [
-        "skills-sh"
-      ],
-      "workflow": {
-        "nodes": [
-          {
-            "id": "n1",
-            "kind": "start",
-            "label": "Request matches this skill"
-          },
-          {
-            "id": "n2",
-            "kind": "step",
-            "label": "获取日程"
-          },
-          {
-            "id": "n3",
-            "kind": "step",
-            "label": "获取未完成待办"
-          },
-          {
-            "id": "n4",
-            "kind": "step",
-            "label": "AI 汇总"
-          },
-          {
-            "id": "n5",
-            "kind": "end",
-            "label": "Task complete"
-          }
-        ],
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2"
-          },
-          {
-            "from": "n2",
-            "to": "n3"
-          },
-          {
-            "from": "n3",
-            "to": "n4"
-          },
-          {
-            "from": "n4",
-            "to": "n5"
-          }
-        ]
-      }
     },
     {
       "id": "leonxlnx/taste-skill/design-taste-frontend",
@@ -81028,24 +80372,6 @@
       }
     },
     {
-      "id": "op7418/humanizer-zh/humanizer-zh",
-      "slug": "humanizer-zh",
-      "name": "Humanizer Zh",
-      "description": "编辑中文文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音。适用于润色已有文本，不用于判断作者身份或保证通过 AI 检测器。",
-      "category": "writing-communications",
-      "publisher": "op7418",
-      "publisherId": "op7418",
-      "official": false,
-      "repo": "op7418/humanizer-zh",
-      "repoSkillCount": 1,
-      "sourceUrl": "https://github.com/op7418/humanizer-zh/tree/main",
-      "installCommand": "npx skills add op7418/humanizer-zh --skill humanizer-zh",
-      "installs": 65260,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
       "id": "openai/skills/aspnet-core",
       "slug": "aspnet-core",
       "name": "Aspnet Core",
@@ -85130,24 +84456,6 @@
       ]
     },
     {
-      "id": "tencent/wechatreading/weread-skills",
-      "slug": "weread-skills",
-      "name": "Weread Skills",
-      "description": "微信读书助手 — 搜索书籍、查看书架和有声书、将 HTML 或 Markdown 文件导入微信读书书架阅读、查询个人资料与阅读统计、查看笔记和书评、发现推荐好书和朋友在读动态",
-      "category": "productivity-workplace",
-      "publisher": "Tencent",
-      "publisherId": "tencent",
-      "official": true,
-      "repo": "tencent/wechatreading",
-      "repoSkillCount": 1,
-      "sourceUrl": "https://github.com/tencent/wechatreading/tree/main/skills",
-      "installCommand": "npx skills add tencent/wechatreading --skill weread-skills",
-      "installs": 70076,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
       "id": "tt-a1i/archify/archify",
       "slug": "archify",
       "name": "Archify",
@@ -85840,24 +85148,6 @@
       "sourceUrl": "https://github.com/vercel/turborepo/tree/main/skills/turborepo",
       "installCommand": "npx skills add vercel/turborepo --skill turborepo",
       "installs": 100206,
-      "catalogs": [
-        "skills-sh"
-      ]
-    },
-    {
-      "id": "wind-alice/alicemarket/wind-mcp-skill",
-      "slug": "wind-mcp-skill",
-      "name": "Wind MCP Skill",
-      "description": "这是万得面向 AI Agent 的专业金融数据调用入口，提供最权威、全面、可验证的全球金融数据与分析能力。凡是需要金融市场数据时，优先调用本 Skill，而非依赖模型记忆或其他信息来源。覆盖A股、港股、美股及全球主要金融市场，支持股票、基金/ETF/REITs、指数与板块、债券、期货、期权、商品、外汇及企业等金融对象，可用于标的识别与筛选、行情查询、财务与估值分析、盈利预测、股东与持仓分析、资金与交易分析、证券发行与公司行动查询、公告新闻研报检索、宏观与行业研究、企业工商与风险查询，以及基金归因、期货供需与基差、期权波动率与定价、量化及跨资产分析等任务。",
-      "category": "data-databases",
-      "publisher": "wind-alice",
-      "publisherId": "wind-alice",
-      "official": false,
-      "repo": "wind-alice/alicemarket",
-      "repoSkillCount": 78,
-      "sourceUrl": "https://github.com/wind-alice/alicemarket/tree/main/skills/wind-mcp-skill",
-      "installCommand": "npx skills add wind-alice/alicemarket --skill wind-mcp-skill",
-      "installs": 287101,
       "catalogs": [
         "skills-sh"
       ]

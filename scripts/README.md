@@ -48,7 +48,9 @@ The build writes the file only when the content changed and refuses to write dat
    malformed. Descriptions lose inline-code and bold markers, collapse whitespace, and are capped at 600
    characters on a word boundary (with an ellipsis). The slug is the frontmatter `name` when it is
    slug-like, otherwise the folder name (the repo name for a root SKILL.md). Folders that produce the same
-   slug in one repo collapse into the first by path order. Skills without a usable description are skipped.
+   slug in one repo collapse into the first by path order. Skills without a usable description are skipped, and
+   so are skills whose description is written mostly in another script (fewer than 80% of its letters are Latin),
+   because the catalog is in English; the build summary names each leaderboard skill it skips for that reason.
 5. **Expand the leaderboard.** Every leaderboard entry becomes a listing of the `skills-sh` catalog:
    - An entry in a repository that another catalog lists copies the listing already discovered there
      (description, folder, body, branch, repo size), found by exact slug and then by the normalized slug the
@@ -179,8 +181,13 @@ counts, and the `skills-sh` catalog, which lists the skills of its all-time lead
 ## Known limitations
 
 - Categories are keyword-based, so some skills land in a plausible but not ideal category. Fix them with
-  `category-overrides.json` or by tuning the keywords. Non-English descriptions (several skills.sh entries are
-  Chinese) never match the English keywords and rely on overrides.
+  `category-overrides.json` or by tuning the keywords.
+- Descriptions written mostly in another script (Chinese, Japanese, Korean, Russian, Arabic) are left out because
+  the catalog is in English: 27 skills today, 23 of them Lark's. The test looks at script, not language, so it
+  cannot detect another Latin-script language; none occurs in the current sources. The cutoff is `MIN_LATIN_SHARE`
+  in `scripts/lib/language.ts`. Letters flatter English (a Chinese character is a whole word), which is why the
+  cutoff is 80%: mostly Chinese descriptions that name English products score 0.5 to 0.65, and English ones with a
+  few Chinese trigger words score 0.93 or more.
 - Only skills in the top-600 leaderboard have install counts, and installs are not summed across duplicates.
 - The skills.sh copies make a skill appear in two catalogs. Other duplicates stay rare because same-name skills
   with different descriptions are kept separate on purpose.

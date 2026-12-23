@@ -1,6 +1,7 @@
 import type { Listing, RepoConfig } from './types.ts'
 import { deriveSlug, normalizeDescription, parseSkillMarkdown } from './frontmatter.ts'
 import { matchesAny } from './glob.ts'
+import { isMostlyLatin } from './language.ts'
 import { compareStrings, parentDir } from './util.ts'
 
 const IGNORED_SEGMENTS = new Map<string, string>([
@@ -104,7 +105,7 @@ export interface RejectedFile {
   path: string
   /** The slug the file would have had, when it has one. */
   slug: string | null
-  reason: 'no-description' | 'no-slug' | 'template-placeholder'
+  reason: 'no-description' | 'no-slug' | 'template-placeholder' | 'not-english'
 }
 
 /**
@@ -135,6 +136,8 @@ export function buildListings(
       reject(file.path, null, 'no-slug')
     } else if (isTemplatePlaceholder(slug, description)) {
       reject(file.path, slug, 'template-placeholder')
+    } else if (!isMostlyLatin(description)) {
+      reject(file.path, slug, 'not-english')
     } else if (bySlug.has(slug)) {
       bump(dropped, 'same-slug-in-repo')
     } else {

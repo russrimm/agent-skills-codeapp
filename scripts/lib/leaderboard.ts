@@ -84,6 +84,7 @@ const REJECTION_TEXT: Record<RejectedFile['reason'], string> = {
   'template-placeholder': 'template placeholder',
   'no-description': 'SKILL.md has no description',
   'no-slug': 'SKILL.md has no usable name',
+  'not-english': 'description is not in English',
 }
 
 /** Exact slug first, then the normalized slug the merge step uses. */

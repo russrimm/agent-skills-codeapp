@@ -20,7 +20,7 @@ Power Apps CLI (`pa`).
 - **Use it anywhere**: three columns on wide screens, two panes on tablets, and a categories drawer plus a detail
   overlay on phones. Controls are keyboard operable and labeled for screen readers.
 
-The checked-in dataset has 2,119 skills from 9 public catalogs, including skills.sh (see [The data](#the-data)).
+The checked-in dataset has 2,092 skills from 9 public catalogs, including skills.sh (see [The data](#the-data)).
 
 ## Quick start
 
@@ -175,7 +175,10 @@ and matches it to within about a pixel or two for most elements.
 ## Known limitations
 
 - The original application's data source is unknown, so this dataset is an independent aggregation. The sidebar
-  and header counts reflect it (78 creators here, against 396 in the original screenshot).
+  and header counts reflect it (74 creators here, against 396 in the original screenshot).
+- The catalog is in English, so skills whose descriptions are written mostly in another script are left out: 27 today,
+  mostly Lark's Chinese-language skills. The build summary names each one, and `MIN_LATIN_SHARE` in
+  `scripts/lib/language.ts` sets the cutoff.
 - skills.sh coverage stops at the top 600 skills on its leaderboard, because the rest of its directory is only
   available through an API that needs a Vercel OIDC token. About 90 leaderboard entries are skipped because their
   skill was renamed or removed since the snapshot (the build summary lists each one).

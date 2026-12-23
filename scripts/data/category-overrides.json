@@ -66,7 +66,6 @@
   "prisma/skills/*": "data-databases",
   "neondatabase/agent-skills/*": "data-databases",
   "amplitude/mcp-marketplace/*": "data-databases",
-  "wind-alice/alicemarket/wind-mcp-skill": "data-databases",
   "firebase/agent-skills/firebase-firestore": "data-databases",
   "greensock/gsap-skills/*": "frontend-web",
   "higgsfield-ai/skills/*": "video-image-audio",
@@ -81,8 +80,6 @@
   "nrwl/nx-ai-agents-config/*": "coding-workflow",
   "dietrichgebert/ponytail/*": "coding-workflow",
   "agentix-cloud/skills/agentix-ceo": "ai-agent-engineering",
-  "op7418/humanizer-zh/humanizer-zh": "writing-communications",
-  "tencent/wechatreading/weread-skills": "productivity-workplace",
   "juliusbrussee/caveman/*": "ai-agent-engineering",
   "juliusbrussee/caveman/caveman": "writing-communications",
   "juliusbrussee/caveman/megacave": "writing-communications",
@@ -97,15 +94,6 @@
   "juliusbrussee/caveman/safe-refactor": "coding-workflow",
   "juliusbrussee/caveman/migration": "coding-workflow",
   "larksuite/cli/*": "productivity-workplace",
-  "larksuite/cli/lark-doc": "documents-office",
-  "larksuite/cli/lark-sheets": "documents-office",
-  "larksuite/cli/lark-slides": "documents-office",
-  "larksuite/cli/lark-markdown": "documents-office",
-  "larksuite/cli/lark-whiteboard": "documents-office",
-  "larksuite/cli/lark-wiki": "documents-office",
-  "larksuite/cli/lark-openapi-explorer": "sdks-apis",
   "larksuite/cli/lark-event": "sdks-apis",
-  "larksuite/cli/lark-shared": "sdks-apis",
-  "larksuite/cli/lark-skill-maker": "ai-agent-engineering",
-  "larksuite/cli/lark-apps": "coding-workflow"
+  "larksuite/cli/lark-shared": "sdks-apis"
 }

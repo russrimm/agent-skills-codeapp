@@ -213,5 +213,14 @@ describe('expandLeaderboard', () => {
         ['not a repo', 'z', 'not a valid repository name'],
       ])
     })
+
+    it('says when a skill was left out because its description is not in English', async () => {
+      const names = repos([
+        'new/tools',
+        { configured: false, discovery: discovery('new/tools', [listing('board', 'new/tools', 'a')], { skillFiles: 2, rejected: [{ path: 'lark/SKILL.md', slug: 'lark', reason: 'not-english' }] }) },
+      ])
+      const result = await expandLeaderboard([entry('new/tools', 'lark')], names, 'board')
+      expect(result.skipped.map((s) => s.reason)).toEqual(['filtered out: description is not in English (lark/SKILL.md)'])
+    })
   })
 })
