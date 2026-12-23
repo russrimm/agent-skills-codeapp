@@ -171,3 +171,13 @@ and matches it to within about a pixel or two for most elements.
   `scripts/data/category-overrides.json`.
 - Generated flowcharts rarely contain decisions, because numbered steps seldom spell out branches. Add a
   hand-made chart to `scripts/data/curated-workflows.json` when a skill deserves one.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). It was scaffolded from the
+[Power Apps code apps Vite template](https://github.com/microsoft/PowerAppsCodeApps/tree/main/templates/vite),
+which is also MIT licensed (Copyright (c) Microsoft Corporation).
+
+The catalog data (skill names and descriptions) comes from the public repositories listed in
+[`scripts/README.md`](scripts/README.md). It remains the property of its authors and is not covered by this
+license, so check each source for its terms.
