@@ -78,18 +78,25 @@ the app ID to it. The file holds no credentials, but its values belong to one te
 `.gitignore`. A team that deploys to a fixed environment can remove that line and commit the file. Until you run
 `pa app init`, the Vite plugin logs a message about the missing `power.config.json`; that is expected.
 
-**Publish a new version or move to another environment**
+**Publish a new version, or publish to more than one environment**
 
 With `power.config.json` in place, `npm run build` followed by `npx pa app push` uploads a new version of the same
-app. `pa app init` refuses to overwrite an existing config, so to publish to a different environment, delete the
-file and run `init` again. The next push then creates a new app there:
+app. The file is tied to one environment and one app, and `pa app init` refuses to overwrite it. To use a second
+environment without losing the first app's ID, keep one config per environment (every `power.config.*.json` file is
+git-ignored) and make the one you want active:
 
 ```powershell
-Remove-Item power.config.json
-npx pa app init --display-name "Agent Skills Catalog" --environment-id <environment-id>
+Rename-Item power.config.json power.config.dev.json    # keep the first environment's config
+npx pa auth login --account you@contoso.com            # sign in to the account that owns the second environment
+npx pa app init --display-name "Agent Skills Catalog" --environment-id <second-environment-id>
 npm run build
-npx pa app push
+npx pa app push                                        # creates the app in the second environment
+Copy-Item power.config.json power.config.prod.json     # keep this environment's config too
 ```
+
+Afterward, pick an environment by copying its file over `power.config.json`
+(`Copy-Item power.config.dev.json power.config.json -Force`), and make that environment's account active with
+`npx pa auth switch --account <account>` before you run `npx pa app push` or `npx pa app run`.
 
 **Good to know**
 

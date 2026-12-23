@@ -17,8 +17,11 @@ dist-ssr
 coverage
 *.tsbuildinfo
 
-# Power Apps code app settings for one tenant (environment ID, app ID), created by `pa app init`
+# Power Apps code app settings for one tenant (environment ID, app ID), created by `pa app init`.
+# To publish to several environments, keep one file per environment as power.config.<name>.json and copy
+# the one you want over power.config.json.
 power.config.json
+power.config.*.json
 
 # Editor directories and files
 .vscode/*
