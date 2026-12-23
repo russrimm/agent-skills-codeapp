@@ -151,4 +151,13 @@ describe('Agent Skills Catalog', () => {
     expect(within(dialog).getByRole('link', { name: /Anthropic Skills/ })).toHaveAttribute('href', 'https://example.com/anthropic')
     expect(within(dialog).getByText(/skills\.sh leaderboard snapshot captured December 22, 2026/)).toBeInTheDocument()
   })
+
+  it('credits the creator with links to GitHub and LinkedIn in the About dialog', async () => {
+    const user = await renderApp()
+    await user.click(screen.getByRole('button', { name: 'About' }))
+    const dialog = await screen.findByRole('dialog', { name: 'About Agent Skills Catalog' })
+    expect(within(dialog).getByText('Russ Rimmerman')).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/russrimm')
+    expect(within(dialog).getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/russrimm')
+  })
 })

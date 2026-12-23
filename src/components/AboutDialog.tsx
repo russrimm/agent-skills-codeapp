@@ -7,6 +7,14 @@ interface AboutDialogProps {
   data: CatalogData
 }
 
+const CREATOR = {
+  name: 'Russ Rimmerman',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/russrimm' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/russrimm' },
+  ],
+} as const
+
 function formatDate(iso: string): string {
   const date = new Date(iso)
   return Number.isNaN(date.getTime())
@@ -91,6 +99,27 @@ export function AboutDialog({ data }: AboutDialogProps) {
             <li>Workflow diagrams are derived from a skill&rsquo;s own instructions. Skills without a clear step-by-step flow have none.</li>
             <li>Names and descriptions belong to their authors. Use View source to read each skill&rsquo;s license.</li>
           </ul>
+
+          <h3 className="mt-6 text-xs font-medium tracking-wide text-neutral-400 uppercase">Created by</h3>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-white/10 px-3 py-2.5">
+            <p className="text-sm font-medium">{CREATOR.name}</p>
+            <ul className="flex items-center gap-4">
+              {CREATOR.links.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-medium hover:underline"
+                  >
+                    {link.label}
+                    <ArrowUpRight aria-hidden="true" className="size-3.5 text-neutral-400" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <p className="mt-5 text-xs text-neutral-500">Data built {formatDate(data.generatedAt)}.</p>
         </Dialog.Content>
       </Dialog.Portal>
