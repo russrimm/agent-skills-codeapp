@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Catalog build cache (cloned SKILL.md files, leaderboard snapshot)
+.cache
+coverage
+*.tsbuildinfo
+
+# Power Apps code app settings for one tenant (environment ID, app ID), created by `pa app init`
+power.config.json
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

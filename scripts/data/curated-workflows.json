@@ -1,0 +1,32 @@
+{
+  "vercel-labs/skills/find-skills": {
+    "nodes": [
+      { "id": "start", "kind": "start", "label": "User asks for a skill or how to do X" },
+      { "id": "identify", "kind": "step", "label": "Identify domain and task" },
+      { "id": "leaderboard", "kind": "step", "label": "Check skills.sh leaderboard" },
+      { "id": "covered", "kind": "decision", "label": "Leaderboard covers it?" },
+      { "id": "search", "kind": "step", "label": "Run npx skills find" },
+      { "id": "found", "kind": "decision", "label": "Relevant skills found?" },
+      { "id": "verify", "kind": "step", "label": "Verify quality" },
+      { "id": "present", "kind": "step", "label": "Present options" },
+      { "id": "confirm", "kind": "decision", "label": "User confirms install?" },
+      { "id": "none", "kind": "end", "label": "Offer direct help or npx skills init" },
+      { "id": "install", "kind": "end", "label": "Run npx skills add" },
+      { "id": "skip", "kind": "end", "label": "Do not install" }
+    ],
+    "edges": [
+      { "from": "start", "to": "identify" },
+      { "from": "identify", "to": "leaderboard" },
+      { "from": "leaderboard", "to": "covered" },
+      { "from": "covered", "to": "search", "label": "No" },
+      { "from": "covered", "to": "verify", "label": "Yes" },
+      { "from": "search", "to": "found" },
+      { "from": "found", "to": "none", "label": "No" },
+      { "from": "found", "to": "verify", "label": "Yes" },
+      { "from": "verify", "to": "present" },
+      { "from": "present", "to": "confirm" },
+      { "from": "confirm", "to": "install", "label": "Yes" },
+      { "from": "confirm", "to": "skip", "label": "No" }
+    ]
+  }
+}

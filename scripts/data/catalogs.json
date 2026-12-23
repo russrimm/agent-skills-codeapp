@@ -1,0 +1,154 @@
+{
+  "catalogs": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic Skills",
+      "url": "https://github.com/anthropics/skills",
+      "description": "Reference agent skills published by Anthropic, including the document skills behind Claude's file creation.",
+      "license": "Mixed per skill: most skills are Apache-2.0; the document skills (docx, pdf, pptx, xlsx) are source-available. Each skill folder carries its own license.",
+      "repos": [
+        {
+          "repo": "anthropics/skills",
+          "license": "Per skill (Apache-2.0 or source-available); no top-level license file",
+          "note": "First-party reference repository for the SKILL.md format."
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI Skills",
+      "url": "https://github.com/openai/skills",
+      "description": "Skills catalog for Codex from OpenAI, with curated and system skills.",
+      "license": "Per skill; each skill folder carries its own license file. No top-level license detected by GitHub.",
+      "repos": [
+        {
+          "repo": "openai/skills",
+          "license": "Per skill; no top-level license file",
+          "include": ["skills/.curated/**", "skills/.system/**"],
+          "note": "Skills live under hidden skills/.curated and skills/.system folders; the experimental folder is not listed."
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft Skills",
+      "url": "https://github.com/microsoft/skills",
+      "description": "Skills for building on Azure and the Microsoft developer stack, published by Microsoft.",
+      "license": "MIT",
+      "repos": [
+        {
+          "repo": "microsoft/azure-skills",
+          "license": "MIT",
+          "include": ["skills/**", ".github/plugins/*/skills/**"],
+          "exclude": [".github/plugins/azure-skills/**"],
+          "note": "Skills live under skills/ and in hidden .github/plugins/*/skills folders; the azure-skills plugin folder mirrors skills/ and is skipped."
+        },
+        {
+          "repo": "microsoft/skills",
+          "license": "MIT",
+          "include": [".github/plugins/*/skills/**", ".github/skills/**"],
+          "note": "Skills live in hidden .github/plugins/*/skills and .github/skills folders. Plugin copies shared with microsoft/azure-skills merge as duplicates."
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub Awesome Copilot",
+      "url": "https://github.com/github/awesome-copilot",
+      "description": "Community-contributed skills, agents, and instructions for GitHub Copilot, curated by GitHub.",
+      "license": "MIT",
+      "repos": [
+        {
+          "repo": "github/awesome-copilot",
+          "license": "MIT",
+          "include": ["skills/**"],
+          "note": "Only the skills/ folder is listed; agents, instructions, and plugins are not skills."
+        }
+      ]
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel Skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "description": "Agent skills and the skills CLI from Vercel Labs.",
+      "license": "MIT or Apache-2.0 per repository; vercel-labs/agent-skills has no top-level license file.",
+      "repos": [
+        { "repo": "vercel-labs/agent-skills", "license": "No top-level license file" },
+        {
+          "repo": "vercel-labs/skills",
+          "license": "MIT",
+          "include": ["skills/**"],
+          "note": "Only skills/**; the .automations and .vc skills are internal tooling."
+        },
+        {
+          "repo": "vercel-labs/agent-browser",
+          "license": "Apache-2.0",
+          "include": ["skills/**"],
+          "note": "Only skills/**; skill-data/ holds on-demand reference modules served by the CLI, and .agents/ is internal."
+        }
+      ]
+    },
+    {
+      "id": "google-workspace",
+      "name": "Google Workspace CLI",
+      "url": "https://github.com/googleworkspace/cli",
+      "description": "Skills that teach agents to drive Gmail, Drive, Docs, Sheets, Calendar, and more through the Google Workspace CLI.",
+      "license": "Apache-2.0",
+      "repos": [{ "repo": "googleworkspace/cli", "license": "Apache-2.0" }]
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax Skills",
+      "url": "https://github.com/MiniMax-AI/skills",
+      "description": "Skills from MiniMax for development, documents, and media generation.",
+      "license": "MIT",
+      "repos": [{ "repo": "MiniMax-AI/skills", "license": "MIT" }]
+    },
+    {
+      "id": "community",
+      "name": "Community Collections",
+      "url": "https://github.com/topics/agent-skills",
+      "description": "Popular, actively maintained open-source skill collections from independent authors and product teams.",
+      "license": "MIT or Apache-2.0 per repository; remotion-dev/skills has no top-level license file.",
+      "repos": [
+        { "repo": "alirezarezvani/claude-skills", "license": "MIT" },
+        {
+          "repo": "K-Dense-AI/scientific-agent-skills",
+          "aliases": ["K-Dense-AI/claude-scientific-skills"],
+          "license": "MIT",
+          "note": "Renamed from claude-scientific-skills."
+        },
+        { "repo": "wshobson/agents", "license": "MIT" },
+        { "repo": "obra/superpowers", "license": "MIT" },
+        { "repo": "mattpocock/skills", "license": "MIT" },
+        {
+          "repo": "heygen-com/hyperframes",
+          "license": "Apache-2.0",
+          "include": ["skills/**", ".agents/skills/**"],
+          "note": "skills/ plus the six .agents/skills entries that ship with every install; registry/ holds video blocks (templates), not skills, and .claude/ mirrors .agents/."
+        },
+        { "repo": "remotion-dev/skills", "license": "No top-level license file" },
+        {
+          "repo": "coreyhaines31/marketingskills",
+          "license": "MIT",
+          "note": "Added to broaden business and marketing coverage: 53 skills, 55 entries on the skills.sh leaderboard, last commit this week."
+        },
+        {
+          "repo": "addyosmani/agent-skills",
+          "license": "MIT",
+          "note": "Added for engineering-process skills by a well-known Chrome engineer: 26 skills, 25 leaderboard entries, last commit this week."
+        },
+        {
+          "repo": "cloudflare/skills",
+          "license": "Apache-2.0",
+          "note": "Added as first-party vendor skills for Cloudflare Workers, Agents, and the cf CLI: 25 skills, 19 leaderboard entries."
+        },
+        {
+          "repo": "emilkowalski/skills",
+          "license": "MIT",
+          "note": "Added to broaden design coverage: 23 interface-animation and design-engineering skills, 20 leaderboard entries, MIT."
+        }
+      ]
+    }
+  ]
+}
