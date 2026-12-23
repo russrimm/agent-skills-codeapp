@@ -10,7 +10,6 @@ export interface RepoCheckout {
   dir: string
   /** Default branch, or null when HEAD is detached. */
   branch: string | null
-  commit: string | null
   /** Repo-relative POSIX paths of every regular-file SKILL.md at HEAD, sorted. */
   skillPaths: string[]
   fromCache: boolean
@@ -33,6 +32,19 @@ export function repoCacheName(repo: string): string {
 
 export function cloneUrl(repo: string): string {
   return `https://github.com/${repo}.git`
+}
+
+// Anonymous clones of repositories that are missing, private, or renamed end with git asking for credentials.
+const PERMANENT_CLONE_FAILURE = /unable to get password|could not read Username|terminal prompts disabled|authentication failed|repository not found/i
+
+/** True when retrying the clone cannot help. */
+export function isPermanentCloneFailure(message: string): boolean {
+  return PERMANENT_CLONE_FAILURE.test(message)
+}
+
+/** A readable reason for a failed clone, with git's own message for failures that may be transient. */
+export function describeCloneFailure(message: string): string {
+  return isPermanentCloneFailure(message) ? 'repository not found, private, or renamed' : message
 }
 
 /**
@@ -61,18 +73,23 @@ async function cloneSparse(repo: string, target: string): Promise<void> {
   await runGit(['checkout', '--quiet'], { cwd: target })
 }
 
-async function inspectCheckout(repo: string, dir: string, fromCache: boolean): Promise<RepoCheckout> {
-  const tree = await git(['ls-tree', '-r', '-z', 'HEAD'], { cwd: dir })
-  const branch = await runGit(['symbolic-ref', '--short', '-q', 'HEAD'], { cwd: dir })
-  const commit = await runGit(['rev-parse', 'HEAD'], { cwd: dir })
-  return {
-    repo,
-    dir,
-    branch: branch.code === 0 ? branch.stdout.trim() || null : null,
-    commit: commit.code === 0 ? commit.stdout.trim() || null : null,
-    skillPaths: parseSkillPaths(tree),
-    fromCache,
+/** The branch a `.git/HEAD` file points to, or null when HEAD is detached. */
+export function parseHeadBranch(head: string): string | null {
+  return /^ref: refs\/heads\/(.+)$/.exec(head.trim())?.[1] ?? null
+}
+
+async function currentBranch(dir: string): Promise<string | null> {
+  try {
+    return parseHeadBranch(await readFile(path.join(dir, '.git', 'HEAD'), 'utf8'))
+  } catch {
+    const result = await runGit(['symbolic-ref', '--short', '-q', 'HEAD'], { cwd: dir })
+    return result.code === 0 ? result.stdout.trim() || null : null
   }
+}
+
+async function inspectCheckout(repo: string, dir: string, fromCache: boolean): Promise<RepoCheckout> {
+  const [tree, branch] = await Promise.all([git(['ls-tree', '-r', '-z', 'HEAD'], { cwd: dir }), currentBranch(dir)])
+  return { repo, dir, branch, skillPaths: parseSkillPaths(tree), fromCache }
 }
 
 /**
@@ -109,12 +126,16 @@ async function ensureRepo(repo: string, options: FetchReposOptions): Promise<Rep
   const staging = `${dir}.partial`
   try {
     say(cached ? 'refreshing' : 'cloning (SKILL.md files only)')
-    await withRetry(() => cloneSparse(repo, staging), { attempts: 3, baseDelayMs: 2000 })
+    await withRetry(() => cloneSparse(repo, staging), {
+      attempts: 3,
+      baseDelayMs: 2000,
+      shouldRetry: (error) => !isPermanentCloneFailure(error instanceof Error ? error.message : String(error)),
+    })
     await moveDirectory(staging, dir)
     return { ok: true, checkout: await inspectCheckout(repo, dir, false) }
   } catch (error) {
     await rm(staging, { recursive: true, force: true }).catch(() => undefined)
-    const reason = error instanceof Error ? error.message : String(error)
+    const reason = describeCloneFailure(error instanceof Error ? error.message : String(error))
     if (cached) {
       say(`refresh failed, using the cached copy (${reason})`)
       return { ok: true, checkout: await inspectCheckout(repo, dir, true) }

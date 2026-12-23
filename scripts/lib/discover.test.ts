@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildListings, defaultIgnoreReason, selectSkillPaths } from './discover.ts'
-import { parseSkillPaths, cloneUrl, repoCacheName } from './fetch-repos.ts'
+import { buildListings, defaultIgnoreReason, isRescuable, selectSkillPaths } from './discover.ts'
+import { parseSkillPaths, cloneUrl, describeCloneFailure, isPermanentCloneFailure, parseHeadBranch, repoCacheName } from './fetch-repos.ts'
 import { globToRegExp, matchesAny } from './glob.ts'
 
 describe('globToRegExp', () => {
@@ -45,19 +45,35 @@ describe('defaultIgnoreReason', () => {
   })
 })
 
+describe('isRescuable', () => {
+  it('allows a skill that only a hidden folder keeps out, or that no default rule objects to', () => {
+    expect(isRescuable('.claude/skills/x/SKILL.md')).toBe(true)
+    expect(isRescuable('skills/b/SKILL.md')).toBe(true)
+  })
+
+  it('never allows test, fixture, example, dependency, or translation folders, even inside a hidden one', () => {
+    expect(isRescuable('tests/oracle/.claude/skills/audit/SKILL.md')).toBe(false)
+    expect(isRescuable('.claude/examples/x/SKILL.md')).toBe(false)
+    expect(isRescuable('node_modules/pkg/SKILL.md')).toBe(false)
+    expect(isRescuable('docs/ja/x/SKILL.md')).toBe(false)
+  })
+})
+
 describe('selectSkillPaths', () => {
   const paths = ['skills/.curated/a/SKILL.md', 'skills/b/SKILL.md', 'other/c/SKILL.md', '.hidden/d/SKILL.md']
 
   it('applies the default ignore rules without an include list', () => {
-    const { kept, dropped } = selectSkillPaths(paths, {})
+    const { kept, dropped, ignored } = selectSkillPaths(paths, {})
     expect(kept).toEqual(['skills/b/SKILL.md', 'other/c/SKILL.md'])
     expect(dropped.get('hidden-folder')).toBe(2)
+    expect(ignored).toEqual(['skills/.curated/a/SKILL.md', '.hidden/d/SKILL.md'])
   })
 
   it('lets an include glob bypass the default rules and drops everything else', () => {
-    const { kept, dropped } = selectSkillPaths(paths, { include: ['skills/.curated/**'] })
+    const { kept, dropped, ignored } = selectSkillPaths(paths, { include: ['skills/.curated/**'] })
     expect(kept).toEqual(['skills/.curated/a/SKILL.md'])
     expect(dropped.get('outside-include')).toBe(3)
+    expect(ignored).toHaveLength(3)
   })
 
   it('exclude globs always win', () => {
@@ -92,8 +108,8 @@ describe('buildListings', () => {
     expect(dropped.get('same-slug-in-repo')).toBe(1)
   })
 
-  it('drops skills without a description and template placeholders', () => {
-    const { listings, dropped } = buildListings(
+  it('drops skills without a description and template placeholders, and says which files and why', () => {
+    const { listings, dropped, rejected } = buildListings(
       [
         file('a/SKILL.md', 'name: a'),
         file('template/SKILL.md', 'name: template-skill\ndescription: Replace with description of the skill and when Claude should use it.'),
@@ -104,6 +120,10 @@ describe('buildListings', () => {
     expect(listings.map((listing) => listing.slug)).toEqual(['b'])
     expect(dropped.get('no-description')).toBe(1)
     expect(dropped.get('template-placeholder')).toBe(1)
+    expect(rejected).toEqual([
+      { path: 'a/SKILL.md', slug: 'a', reason: 'no-description' },
+      { path: 'template/SKILL.md', slug: 'template-skill', reason: 'template-placeholder' },
+    ])
   })
 })
 
@@ -124,5 +144,20 @@ describe('repository helpers', () => {
   it('derives cache names and clone urls', () => {
     expect(repoCacheName('Acme/tools')).toBe('Acme__tools')
     expect(cloneUrl('Acme/tools')).toBe('https://github.com/Acme/tools.git')
+  })
+
+  it('reads the branch from a HEAD file and treats a detached HEAD as no branch', () => {
+    expect(parseHeadBranch('ref: refs/heads/main\n')).toBe('main')
+    expect(parseHeadBranch('ref: refs/heads/release/1.x')).toBe('release/1.x')
+    expect(parseHeadBranch('3f786850e387550fdab836ed7e6dc881de23001b\n')).toBeNull()
+  })
+
+  it('treats a refused anonymous clone as permanent and says so plainly', () => {
+    const refused = "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+    expect(isPermanentCloneFailure(refused)).toBe(true)
+    expect(isPermanentCloneFailure('fatal: unable to get password from user')).toBe(true)
+    expect(describeCloneFailure(refused)).toBe('repository not found, private, or renamed')
+    expect(isPermanentCloneFailure('fatal: unable to access: Could not resolve host: github.com')).toBe(false)
+    expect(describeCloneFailure('Could not resolve host')).toBe('Could not resolve host')
   })
 })

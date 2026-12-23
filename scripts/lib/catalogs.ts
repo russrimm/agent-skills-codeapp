@@ -8,6 +8,11 @@ function fail(message: string): never {
   throw new Error(`Invalid catalogs config: ${message}`)
 }
 
+/** True for `owner/name` made of letters, digits, ".", "_" and "-" only. */
+export function isRepoName(value: string): boolean {
+  return REPO_NAME.test(value)
+}
+
 function requireString(value: unknown, where: string): string {
   if (typeof value !== 'string' || value.trim() === '') fail(`${where} must be a non-empty string`)
   return value.trim()
@@ -50,8 +55,9 @@ export function parseCatalogs(json: unknown): CatalogConfig[] {
   if (rawCatalogs.length === 0) fail('"catalogs" must not be empty')
 
   const ids = new Set<string>()
-  const repos = new Set<string>()
-  return rawCatalogs.map((raw, index) => {
+  // Every configured name (repo or alias, lowercase) must resolve to exactly one repository.
+  const names = new Map<string, string>()
+  const catalogs = rawCatalogs.map((raw, index): CatalogConfig => {
     const where = `catalogs[${index}]`
     if (typeof raw !== 'object' || raw === null) fail(`${where} must be an object`)
     const entry = raw as Record<string, unknown>
@@ -59,14 +65,23 @@ export function parseCatalogs(json: unknown): CatalogConfig[] {
     if (!CATALOG_ID.test(id)) fail(`${where}.id "${id}" must be lowercase letters, digits, and hyphens`)
     if (ids.has(id)) fail(`duplicate catalog id "${id}"`)
     ids.add(id)
-    if (!Array.isArray(entry.repos) || entry.repos.length === 0) fail(`${where}.repos must be a non-empty array`)
-    const catalogRepos = entry.repos.map((repo, i) => parseRepo(repo, `${where}.repos[${i}]`))
-    for (const { repo } of catalogRepos) {
-      const key = repo.toLowerCase()
-      if (repos.has(key)) fail(`repository "${repo}" is listed more than once`)
-      repos.add(key)
+
+    if (entry.leaderboard !== undefined && typeof entry.leaderboard !== 'boolean') fail(`${where}.leaderboard must be true or false`)
+    const leaderboard = entry.leaderboard === true
+    if (leaderboard && entry.repos !== undefined && (!Array.isArray(entry.repos) || entry.repos.length > 0)) {
+      fail(`${where} is a leaderboard catalog, which is filled from the skills.sh snapshot and must not list repos`)
     }
-    return {
+    if (!leaderboard && (!Array.isArray(entry.repos) || entry.repos.length === 0)) fail(`${where}.repos must be a non-empty array`)
+    const catalogRepos = leaderboard ? [] : (entry.repos as unknown[]).map((repo, i) => parseRepo(repo, `${where}.repos[${i}]`))
+    for (const { repo, aliases = [] } of catalogRepos) {
+      if (names.has(repo.toLowerCase())) fail(`repository "${repo}" is listed more than once`)
+      for (const name of [repo, ...aliases]) {
+        const owner = names.get(name.toLowerCase())
+        if (owner !== undefined && owner !== repo) fail(`"${name}" refers to both "${owner}" and "${repo}"`)
+        names.set(name.toLowerCase(), repo)
+      }
+    }
+    const catalog: CatalogConfig = {
       id,
       name: requireString(entry.name, `${where}.name`),
       url: requireString(entry.url, `${where}.url`),
@@ -74,9 +89,34 @@ export function parseCatalogs(json: unknown): CatalogConfig[] {
       license: requireString(entry.license, `${where}.license`),
       repos: catalogRepos,
     }
+    if (leaderboard) catalog.leaderboard = true
+    return catalog
   })
+
+  const leaderboards = catalogs.filter((catalog) => catalog.leaderboard)
+  if (leaderboards.length > 1) fail('only one catalog can be the leaderboard')
+  if (leaderboards.length === 1 && catalogs[catalogs.length - 1] !== leaderboards[0]) {
+    fail(`the leaderboard catalog "${leaderboards[0].id}" must be the last catalog so that its copies never outrank the originals`)
+  }
+  return catalogs
 }
 
 export function loadCatalogs(file: string): CatalogConfig[] {
   return parseCatalogs(JSON.parse(readFileSync(file, 'utf8')))
+}
+
+/** The catalog that is filled from the skills.sh leaderboard, when one is configured. */
+export function findLeaderboardCatalog(catalogs: readonly CatalogConfig[]): CatalogConfig | undefined {
+  return catalogs.find((catalog) => catalog.leaderboard)
+}
+
+/** Lowercase names of every configured repository, former names (aliases) included, mapped to the configured spelling. */
+export function configuredRepoNames(catalogs: readonly CatalogConfig[]): Map<string, string> {
+  const names = new Map<string, string>()
+  for (const catalog of catalogs) {
+    for (const { repo, aliases = [] } of catalog.repos) {
+      for (const name of [repo, ...aliases]) names.set(name.toLowerCase(), repo)
+    }
+  }
+  return names
 }

@@ -77,10 +77,9 @@ export function compareCandidates(a: Candidate, b: Candidate): number {
 }
 
 /**
- * Merges listings that are the same skill published in several repos: equal
- * normalized slug and similar (or identical) descriptions. Two listings from
- * the same repo are never merged, and same-slug skills with different
- * meanings stay separate.
+ * Merges listings that are the same skill: either the very same skill (same repo, same slug) listed by several
+ * catalogs, or one skill published in several repos (equal normalized slug and similar or identical descriptions).
+ * Different skills of one repo are never merged, and same-slug skills with different meanings stay separate.
  */
 export function mergeListings(candidates: readonly Candidate[]): MergedGroup[] {
   const ordered = [...candidates].sort(compareCandidates)
@@ -93,11 +92,14 @@ export function mergeListings(candidates: readonly Candidate[]): MergedGroup[] {
     if (!sameSlug) bySlug.set(key, (sameSlug = []))
 
     const repo = candidate.listing.repo.toLowerCase()
-    const home = sameSlug.find(
-      (group) =>
-        group.members.every((member) => member.listing.repo.toLowerCase() !== repo) &&
-        areSameSkill(group.canonical.listing.description, candidate.listing.description),
-    )
+    const slug = candidate.listing.slug.toLowerCase()
+    const home =
+      sameSlug.find((group) => group.members.some((member) => member.listing.repo.toLowerCase() === repo && member.listing.slug.toLowerCase() === slug)) ??
+      sameSlug.find(
+        (group) =>
+          group.members.every((member) => member.listing.repo.toLowerCase() !== repo) &&
+          areSameSkill(group.canonical.listing.description, candidate.listing.description),
+      )
     if (home) {
       home.members.push(candidate)
     } else {

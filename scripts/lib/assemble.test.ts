@@ -126,12 +126,76 @@ describe('assembleCatalog', () => {
     expect(skill('anthropics/skills/pptx').workflow).toBe(curated['anthropics/skills/pptx'])
     expect(skill('zed/extras/deploy').category).toBe('testing-qa')
     expect(skill('zed/extras/solo').category).toBe('security-compliance')
-    expect(result.warnings).toEqual(['category override "nobody/*" matches no skill', 'curated workflow for unknown skill "ghost/repo/skill"'])
+    expect(result.warnings).toEqual(['curated workflow for unknown skill "ghost/repo/skill"'])
+    expect(result.unusedOverrides).toEqual(['nobody/*'])
   })
 
   it('records the installs snapshot ahead of the skills', () => {
     const snapshot = { source: 'skills.sh leaderboard', url: 'https://www.skills.sh/', capturedAt: '2026-12-22T10:00:00.000Z', skills: 600 }
     const result = assembleCatalog(input({ installsSnapshot: snapshot }))
     expect(Object.keys(result.data)).toEqual(['generatedAt', 'sources', 'stats', 'installsSnapshot', 'skills'])
+  })
+})
+
+describe('assembleCatalog with a leaderboard catalog', () => {
+  const config = (id: string, repos: string[], leaderboard = false): CatalogConfig => ({
+    id,
+    name: id,
+    url: `https://example.com/${id}`,
+    description: `The ${id} catalog.`,
+    license: 'MIT',
+    ...(leaderboard ? { leaderboard: true } : {}),
+    repos: repos.map((repo) => ({ repo, license: 'MIT' })),
+  })
+  // Config order is deliberately not alphabetical: alpha, zulu, mike, skills-sh.
+  const configs = [config('alpha', ['a/skills']), config('zulu', ['z/skills']), config('mike', ['m/skills']), config('skills-sh', [], true)]
+  const description = 'Guide for creating high-quality MCP servers that let LLMs interact with external services'
+  const listings = [
+    listing('alpha', 'a/skills', 'mcp-builder', description),
+    listing('zulu', 'z/skills', 'mcp-builder', description),
+    listing('mike', 'm/skills', 'mcp-builder', description),
+    listing('skills-sh', 'a/skills', 'mcp-builder', description),
+    listing('zulu', 'z/skills', 'solo', 'Something that only the zulu catalog has'),
+    listing('skills-sh', 'z/skills', 'solo', 'Something that only the zulu catalog has'),
+    listing('skills-sh', 'newcomer/tools', 'thing', 'A skill that only the leaderboard knows'),
+  ]
+  const { data } = assembleCatalog({
+    catalogs: configs,
+    listings,
+    installs: new Map([[installKey('newcomer/tools', 'thing'), 1234]]),
+    overrides: {},
+    curated: {},
+    now: '2026-12-22T00:00:00.000Z',
+  })
+  const byId = (id: string) => data.skills.find((skill) => skill.id === id)!
+
+  it('merges a leaderboard copy into its original, listing the canonical catalog first and the rest in config order', () => {
+    expect(byId('a/skills/mcp-builder').catalogs).toEqual(['alpha', 'zulu', 'mike', 'skills-sh'])
+    expect(byId('z/skills/solo').catalogs).toEqual(['zulu', 'skills-sh'])
+  })
+
+  it('keeps skills that only the leaderboard lists, with their install count', () => {
+    expect(byId('newcomer/tools/thing')).toMatchObject({ catalogs: ['skills-sh'], installs: 1234, official: false })
+  })
+
+  it('counts leaderboard listings in the stats and the sources', () => {
+    expect(data.sources.map((source) => [source.id, source.listings])).toEqual([
+      ['alpha', 1],
+      ['zulu', 2],
+      ['mike', 1],
+      ['skills-sh', 3],
+    ])
+    expect(data.stats).toEqual({ skills: 3, listings: 7, duplicatesMerged: 4, creators: 3, catalogs: 4 })
+  })
+
+  it('passes validation', () => {
+    expect(validateCatalog(data)).toEqual([])
+  })
+
+  it('leaves the leaderboard out of the sources when it contributed nothing', () => {
+    const result = assembleCatalog({ catalogs: configs, listings: listings.filter((l) => l.catalogId !== 'skills-sh'), installs: new Map(), overrides: {}, curated: {}, now: data.generatedAt })
+    expect(result.data.sources.map((source) => source.id)).toEqual(['alpha', 'zulu', 'mike'])
+    expect(result.data.stats.catalogs).toBe(3)
+    expect(validateCatalog(result.data)).toEqual([])
   })
 })

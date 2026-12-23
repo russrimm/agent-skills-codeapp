@@ -23,6 +23,11 @@ export interface CatalogConfig {
   description: string
   /** Summary of the license situation of the catalog's content. */
   license: string
+  /**
+   * True for the catalog that is filled from the skills.sh leaderboard snapshot instead of from
+   * repositories of its own. It lists skills that other catalogs also list, so it must come last.
+   */
+  leaderboard?: boolean
   repos: RepoConfig[]
 }
 

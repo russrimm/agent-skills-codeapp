@@ -27,6 +27,8 @@ export interface AssembleInput {
 export interface AssembleResult {
   data: CatalogData
   warnings: string[]
+  /** Category override keys that match no skill. */
+  unusedOverrides: string[]
 }
 
 function sourceUrlFor(listing: Listing): string {
@@ -50,7 +52,13 @@ function toSkill(group: MergedGroup, input: AssembleInput, aliases: ReadonlyMap<
   const id = `${listing.repo}/${listing.slug}`
   const owner = listing.repo.split('/')[0]
   const name = displayName(listing.slug)
-  const otherCatalogs = [...new Set(group.members.map((member) => member.listing.catalogId))].filter((catalogId) => catalogId !== listing.catalogId)
+  // The canonical listing's catalog leads; the others follow in catalogs.json order.
+  const catalogOrder = new Map<string, number>()
+  for (const member of group.members) catalogOrder.set(member.listing.catalogId, member.catalogIndex)
+  const otherCatalogs = [...catalogOrder]
+    .filter(([catalogId]) => catalogId !== listing.catalogId)
+    .sort(([idA, indexA], [idB, indexB]) => indexA - indexB || compareStrings(idA, idB))
+    .map(([catalogId]) => catalogId)
   const workflow = input.curated[id] ?? extractWorkflow({ description: listing.description, body: listing.body })
 
   const skill: Skill = {
@@ -67,7 +75,7 @@ function toSkill(group: MergedGroup, input: AssembleInput, aliases: ReadonlyMap<
     sourceUrl: sourceUrlFor(listing),
     installCommand: `npx skills add ${listing.repo} --skill ${listing.slug}`,
     installs: lookupInstalls(group, input.installs, aliases),
-    catalogs: [listing.catalogId, ...otherCatalogs.sort(compareStrings)],
+    catalogs: [listing.catalogId, ...otherCatalogs],
   }
   if (workflow) skill.workflow = workflow
   return skill
@@ -105,7 +113,7 @@ export function assembleCatalog(input: AssembleInput): AssembleResult {
     .map((catalog) => ({ id: catalog.id, name: catalog.name, url: catalog.url, description: catalog.description, listings: counts.get(catalog.id) ?? 0 }))
 
   const ids = new Set(skills.map((skill) => skill.id))
-  for (const key of unusedOverrideKeys(input.overrides, ids)) warnings.push(`category override "${key}" matches no skill`)
+  const unusedOverrides = unusedOverrideKeys(input.overrides, ids)
   for (const id of Object.keys(input.curated)) if (!ids.has(id)) warnings.push(`curated workflow for unknown skill "${id}"`)
 
   const data: CatalogData = {
@@ -115,5 +123,5 @@ export function assembleCatalog(input: AssembleInput): AssembleResult {
     ...(input.installsSnapshot ? { installsSnapshot: input.installsSnapshot } : {}),
     skills,
   }
-  return { data, warnings }
+  return { data, warnings, unusedOverrides }
 }

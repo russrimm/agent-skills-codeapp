@@ -1,7 +1,8 @@
 /**
  * Verified first-party publishers, keyed by lowercase GitHub owner login.
  * A skill is "Official" when its repository owner appears here, except for community-contributed
- * collections (see `isOfficialRepo`).
+ * collections (see `isOfficialRepo`). Add an owner only when the organization is clearly the vendor of the
+ * product its skills are about (a GitHub-verified domain, or an established product site that matches).
  */
 export const OFFICIAL_PUBLISHERS: Readonly<Record<string, string>> = {
   anthropics: 'Anthropic',
@@ -42,6 +43,31 @@ export const OFFICIAL_PUBLISHERS: Readonly<Record<string, string>> = {
   docker: 'Docker',
   pulumi: 'Pulumi',
   playwright: 'Playwright',
+  firebase: 'Firebase',
+  'genkit-ai': 'Genkit',
+  'google-labs-code': 'Google Labs',
+  googlechrome: 'Google Chrome',
+  larksuite: 'Lark',
+  tencent: 'Tencent',
+  binance: 'Binance',
+  'solana-foundation': 'Solana Foundation',
+  convex: 'Convex',
+  clerk: 'Clerk',
+  'better-auth': 'Better Auth',
+  firecrawl: 'Firecrawl',
+  'browser-use': 'Browser Use',
+  'browser-act': 'BrowserAct',
+  'mastra-ai': 'Mastra',
+  amplitude: 'Amplitude',
+  nrwl: 'Nx',
+  greensock: 'GreenSock',
+  obsidianmd: 'Obsidian',
+  'shadcn-ui': 'shadcn/ui',
+  'higgsfield-ai': 'Higgsfield',
+  stablyai: 'Stably',
+  'momentic-ai': 'Momentic',
+  'currents-dev': 'Currents',
+  insforge: 'InsForge',
 }
 
 export function isOfficialPublisher(login: string): boolean {

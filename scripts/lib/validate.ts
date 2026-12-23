@@ -103,7 +103,7 @@ function validateSource(source: unknown, index: number, ids: Set<string>, errors
   if (!isCount(source.listings)) errors.push(`${at}.listings: must be a non-negative integer`)
 }
 
-function validateSkill(skill: unknown, index: number, sourceIds: ReadonlySet<string>, errors: string[]): void {
+function validateSkill(skill: unknown, index: number, sourceOrder: ReadonlyMap<string, number>, errors: string[]): void {
   const label = isRecord(skill) && isText(skill.id) ? `skills[${index}] (${skill.id})` : `skills[${index}]`
   if (!isRecord(skill)) {
     errors.push(`${label}: must be an object`)
@@ -143,7 +143,15 @@ function validateSkill(skill: unknown, index: number, sourceIds: ReadonlySet<str
     const unique = new Set<unknown>(skill.catalogs)
     if (unique.size !== skill.catalogs.length) errors.push(`${label}.catalogs: contains duplicates`)
     for (const catalog of skill.catalogs) {
-      if (typeof catalog !== 'string' || !sourceIds.has(catalog)) errors.push(`${label}.catalogs: unknown catalog ${JSON.stringify(catalog)}`)
+      if (typeof catalog !== 'string' || !sourceOrder.has(catalog)) errors.push(`${label}.catalogs: unknown catalog ${JSON.stringify(catalog)}`)
+    }
+    // The canonical listing's catalog comes first; the rest follow the order of `sources`.
+    const positions = skill.catalogs.slice(1).flatMap((catalog) => {
+      const position = typeof catalog === 'string' ? sourceOrder.get(catalog) : undefined
+      return position === undefined ? [] : [position]
+    })
+    if (positions.some((position, at) => at > 0 && position < positions[at - 1])) {
+      errors.push(`${label}.catalogs: after the first entry, catalogs must follow the order of "sources"`)
     }
   }
   if (skill.workflow !== undefined) errors.push(...validateWorkflow(skill.workflow, `${label}.workflow`))
@@ -187,7 +195,8 @@ export function validateCatalog(data: unknown): string[] {
   const skills = data.skills as unknown[]
   const sourceIds = new Set<string>()
   sources.forEach((source, index) => validateSource(source, index, sourceIds, errors))
-  skills.forEach((skill, index) => validateSkill(skill, index, sourceIds, errors))
+  const sourceOrder = new Map([...sourceIds].map((id, position) => [id, position]))
+  skills.forEach((skill, index) => validateSkill(skill, index, sourceOrder, errors))
 
   const seen = new Set<string>()
   let previousId = ''

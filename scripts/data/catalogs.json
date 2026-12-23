@@ -149,6 +149,15 @@
           "note": "Added to broaden design coverage: 23 interface-animation and design-engineering skills, 20 leaderboard entries, MIT."
         }
       ]
+    },
+    {
+      "id": "skills-sh",
+      "name": "skills.sh",
+      "url": "https://skills.sh/",
+      "description": "The all-time leaderboard on skills.sh, the open directory of agent skills. Lists the 600 most installed skills; each one links to its source repository.",
+      "license": "Per repository; each skill's source link leads to its license.",
+      "leaderboard": true,
+      "repos": []
     }
   ]
 }

@@ -94,6 +94,35 @@ describe('validateCatalog', () => {
     expect(validateCatalog(tooFew).join()).toMatch(/lists 2 skills but reports only 1/)
   })
 
+  describe('skills listed by several catalogs', () => {
+    const source = (id: string, listings: number) => ({ id, name: id, url: `https://example.com/${id}`, description: `The ${id} catalog`, listings })
+    const multi = (catalogs: string[], listings = [2, 1, 1]) => {
+      const sources = [source('alpha', listings[0]), source('zulu', listings[1]), source('skills-sh', listings[2])]
+      const skills = [skill({ catalogs }), skill({ id: 'acme/tools/solo', slug: 'solo', name: 'Solo', installCommand: 'npx skills add acme/tools --skill solo', sourceUrl: 'https://github.com/acme/tools/tree/main/skills/solo', catalogs: ['alpha'] })]
+      return { generatedAt: '2026-12-22T00:00:00.000Z', sources, stats: computeStats({ skills: skills as { publisherId: string }[], sources }), skills }
+    }
+
+    it('accepts a skill from several catalogs, including the leaderboard, with the canonical catalog first', () => {
+      expect(validateCatalog(multi(['alpha', 'zulu', 'skills-sh']))).toEqual([])
+      expect(validateCatalog(multi(['zulu', 'alpha', 'skills-sh']))).toEqual([])
+      expect(validateCatalog(multi(['skills-sh', 'alpha', 'zulu']))).toEqual([])
+    })
+
+    it('requires the catalogs after the first to follow the order of the sources', () => {
+      expect(validateCatalog(multi(['alpha', 'skills-sh', 'zulu'])).join()).toMatch(/must follow the order of "sources"/)
+    })
+
+    it('rejects a catalog that lists the same skill twice', () => {
+      expect(validateCatalog(multi(['alpha', 'zulu', 'zulu'])).join()).toMatch(/catalogs: contains duplicates/)
+    })
+
+    it('counts the leaderboard listings in the stats', () => {
+      const data = multi(['alpha', 'zulu', 'skills-sh'])
+      expect(data.stats).toEqual({ skills: 2, listings: 4, duplicatesMerged: 2, creators: 1, catalogs: 3 })
+      expect(validateCatalog({ ...data, stats: { ...data.stats, catalogs: 2 } }).join()).toMatch(/stats.catalogs/)
+    })
+  })
+
   it('rejects derived fields that disagree with the domain rules', () => {
     expect(validateCatalog(catalog([skill({ id: 'acme/tools/other' })])).join()).toMatch(/id: must equal repo\/slug/)
     expect(validateCatalog(catalog([skill({ publisherId: 'someone' })])).join()).toMatch(/publisherId: must be the repo owner/)

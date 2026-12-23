@@ -20,7 +20,7 @@ Power Apps CLI (`pa`).
 - **Use it anywhere**: three columns on wide screens, two panes on tablets, and a categories drawer plus a detail
   overlay on phones. Controls are keyboard operable and labeled for screen readers.
 
-The checked-in dataset has 1,876 skills from 8 public catalogs (see [The data](#the-data)).
+The checked-in dataset has 2,119 skills from 9 public catalogs, including skills.sh (see [The data](#the-data)).
 
 ## Quick start
 
@@ -117,15 +117,17 @@ npx pa app push
 | Google Workspace CLI | `googleworkspace/cli` |
 | MiniMax Skills | `MiniMax-AI/skills` |
 | Community Collections | Eleven independent and product-team repositories |
+| skills.sh | Its all-time leaderboard (the top 600 skills), resolved through each skill's GitHub repository |
 
 The pipeline merges skills that appear in more than one catalog, assigns each skill a category from keywords,
 reads install counts from a leaderboard snapshot, and extracts a workflow flowchart when the skill documents a
 step-by-step procedure. Run `npm run catalog:build` to regenerate the file after editing the sources in
 `scripts/data/catalogs.json`.
 
-- **Install counts** come from the top of the skills.sh leaderboard, which its homepage embeds. The build
-  requests only that homepage, once, and never calls the paths that its `robots.txt` disallows. Skills outside
-  the snapshot show no count.
+- **skills.sh** supplies the install counts and the ninth catalog. Its API needs a Vercel OIDC token, so the build
+  reads the one page that skills.sh publishes for visitors: the all-time top 600 on its homepage. It requests only
+  that homepage, once, and never calls the paths that its `robots.txt` disallows. Each skill on the leaderboard is
+  then read from its own GitHub repository. Skills outside the top 600 are not listed and show no count.
 - **Official** marks skills that a vendor publishes from its own repository. Community collections are not
   badged, even when a vendor hosts them (for example, `github/awesome-copilot`).
 - **Attribution.** Names and descriptions belong to their authors. The dataset stores short metadata only and links
@@ -148,7 +150,7 @@ docs/           README screenshot
 ```
 
 The dataset is imported lazily, so the application shell is about 144 kB gzipped and the data loads as a separate
-chunk (about 340 kB gzipped).
+chunk (about 400 kB gzipped).
 
 ## Design notes
 
@@ -166,7 +168,10 @@ and matches it to within about a pixel or two for most elements.
 ## Known limitations
 
 - The original application's data source is unknown, so this dataset is an independent aggregation. The sidebar
-  and header counts reflect it (18 creators rather than hundreds).
+  and header counts reflect it (78 creators here, against 396 in the original screenshot).
+- skills.sh coverage stops at the top 600 skills on its leaderboard, because the rest of its directory is only
+  available through an API that needs a Vercel OIDC token. About 90 leaderboard entries are skipped because their
+  skill was renamed or removed since the snapshot (the build summary lists each one).
 - Categories come from keywords and are a guide, not a classification you can rely on. Fix an individual skill in
   `scripts/data/category-overrides.json`.
 - Generated flowcharts rarely contain decisions, because numbered steps seldom spell out branches. Add a

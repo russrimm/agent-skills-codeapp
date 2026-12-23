@@ -90,4 +90,55 @@ describe('mergeListings', () => {
     const groups = mergeListings([candidate('z/x', 's', description, { repoIndex: 2 }), candidate('a/x', 's', description, { repoIndex: 1 })])
     expect(groups[0].canonical.listing.repo).toBe('a/x')
   })
+
+  describe('the same skill listed by several catalogs', () => {
+    const inCatalog = (base: Candidate, catalogId: string): Candidate => ({ ...base, listing: { ...base.listing, catalogId } })
+    const members = (group: { members: Candidate[] }) => group.members.map((member) => `${member.listing.repo}/${member.listing.slug}@${member.listing.catalogId}`)
+
+    it('merges a repo and slug that two catalogs both list, whatever the descriptions say', () => {
+      const original = candidate('a/x', 'pdf', 'Work with PDF files', { catalogIndex: 1 })
+      const copy = inCatalog(candidate('a/x', 'pdf', 'Unrelated words about spreadsheets', { catalogIndex: 8 }), 'skills-sh')
+      const groups = mergeListings([copy, original])
+      expect(groups).toHaveLength(1)
+      expect(members(groups[0])).toEqual(['a/x/pdf@community', 'a/x/pdf@skills-sh'])
+    })
+
+    it('matches repo and slug case-insensitively', () => {
+      const original = candidate('Acme/Tools', 'PDF', 'Work with PDF files', { catalogIndex: 1 })
+      const copy = inCatalog(candidate('acme/tools', 'pdf', 'Other text', { catalogIndex: 8 }), 'skills-sh')
+      expect(mergeListings([original, copy])).toHaveLength(1)
+    })
+
+    it('keeps different skills of one repo apart, each with its own copy', () => {
+      const first = candidate('a/x', 'foo-bar', 'Frobnicate widgets in bulk', { catalogIndex: 1 })
+      const second = candidate('a/x', 'foobar', 'Render charts from spreadsheets', { catalogIndex: 1 })
+      const groups = mergeListings([
+        first,
+        second,
+        inCatalog({ ...second, catalogIndex: 8 }, 'skills-sh'),
+        inCatalog({ ...first, catalogIndex: 8 }, 'skills-sh'),
+      ])
+      expect(groups.map(members).sort()).toEqual([
+        ['a/x/foo-bar@community', 'a/x/foo-bar@skills-sh'],
+        ['a/x/foobar@community', 'a/x/foobar@skills-sh'],
+      ])
+    })
+
+    it('lets a leaderboard copy ride along when the original also merged with a duplicate in another repo', () => {
+      const description = 'Guide for creating high-quality MCP servers that let LLMs interact with external services'
+      const original = candidate('o/skills', 'mcp-builder', description, { official: true, catalogIndex: 0 })
+      const duplicate = candidate('c/skills', 'mcp-builder', description, { catalogIndex: 7 })
+      const copy = inCatalog({ ...original, catalogIndex: 8 }, 'skills-sh')
+      const groups = mergeListings([duplicate, copy, original])
+      expect(groups).toHaveLength(1)
+      expect(groups[0].canonical.listing.repo).toBe('o/skills')
+      expect(groups[0].members.map((member) => member.listing.catalogId).sort()).toEqual(['community', 'community', 'skills-sh'])
+    })
+
+    it('never lets the leaderboard copy outrank an original from the same tier', () => {
+      const original = candidate('a/x', 's', 'short', { catalogIndex: 7 })
+      const copy = inCatalog(candidate('a/x', 's', 'a much longer description that would win on length alone', { catalogIndex: 8 }), 'skills-sh')
+      expect(mergeListings([copy, original])[0].canonical.listing.catalogId).toBe('community')
+    })
+  })
 })

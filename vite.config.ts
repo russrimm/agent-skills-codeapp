@@ -7,8 +7,8 @@ import { powerApps } from "@microsoft/power-apps-vite/plugin"
 export default defineConfig({
   plugins: [react(), tailwindcss(), powerApps()],
   build: {
-    // src/data/catalog.json is imported lazily and becomes its own chunk (about 1.9 MB, 340 kB gzipped).
+    // src/data/catalog.json is imported lazily and becomes its own chunk (about 2.2 MB, 400 kB gzipped).
     // The application shell stays well below the default 500 kB limit.
-    chunkSizeWarningLimit: 2500,
+    chunkSizeWarningLimit: 3000,
   },
 });
